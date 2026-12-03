@@ -9,12 +9,24 @@
 <meta property="og:title" content="AISA Jewels">
 <meta property="og:description" content="Әр күнге сәл жарқыл. Әшекейлер мен сыйлықтар · Алматы">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="AISA Jewels">
+<meta property="og:locale" content="kk_KZ">
+<meta property="og:locale:alternate" content="ru_RU">
+<!-- TODO (домен белгілі болғанда): og:image мен og:url-ды толық мекенжаймен жазу, мысалы https://DOMAIN/images/og.jpg -->
+<meta property="og:image" content="images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"AISA Jewels","description":"Әшекейлер мен сыйлықтар. Алматы бойынша жеткізу, тапсырыс WhatsApp арқылы.","address":{"@type":"PostalAddress","addressLocality":"Алматы","addressCountry":"KZ"},"areaServed":"Алматы","telephone":"+77072945640","sameAs":["https://www.instagram.com/aisa_jewels/"],"priceRange":"₸"}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324141C'/%3E%3Cpath d='M32 47C17 37 14 29 14 23c0-6 4-9 9-9 4 0 7 2 9 6 2-4 5-6 9-6 5 0 9 3 9 9 0 6-3 14-18 24Z' fill='none' stroke='%23E7B7C4' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("aisa_seen"))document.documentElement.classList.add("seen")}catch(e){}</script>
 </head>
 <body>
 
@@ -101,7 +113,7 @@
       <div class="sechead" data-reveal>
         <div>
           <p class="eyebrow"><span class="num">01</span><span data-i="cat_eyebrow"></span></p>
-          <h2 data-i="cat_title"></h2>
+          <h2><span data-i="cat_title"></span><sup id="count"></sup></h2>
         </div>
         <div class="tools">
           <label class="search">
@@ -228,6 +240,8 @@
     </div>
   </div>
 </dialog>
+
+<noscript><p style="padding:24px;text-align:center">Каталогты көру үшін браузерде JavaScript қосулы болуы керек. Тапсырыс: <a href="https://wa.me/77072945640">WhatsApp</a></p></noscript>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

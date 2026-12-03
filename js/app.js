@@ -29,7 +29,7 @@ kz: {
   total: "Жалпы", gift: "Сыйлыққа ма? Қалауыңызды жазыңыз (міндетті емес)", order_all: "Барлығына WhatsApp-та тапсырыс беру", remove: "Алып тастау",
   toast_add: "Таңдаулыға қосылды", toast_rm: "Таңдаулыдан алынды",
   msg_hi: "Сәлеметсіз бе! AISA Jewels сайтынан тапсырыс бергім келеді:", msg_q: "Сәлеметсіз бе! AISA Jewels сайтынан жазып тұрмын.", msg_gift: "Қалауым",
-  prev: "Алдыңғы фото", next: "Келесі фото", close: "Жабу",
+  prev: "Алдыңғы фото", next: "Келесі фото", close: "Жабу", view: "Қарау", share: "Бөлісу", copied: "Сілтеме көшірілді",
   title: "AISA Jewels — әшекейлер мен сыйлықтар · Алматы"
 },
 ru: {
@@ -59,7 +59,7 @@ ru: {
   total: "Итого", gift: "Это подарок? Напишите пожелание (необязательно)", order_all: "Заказать всё в WhatsApp", remove: "Убрать",
   toast_add: "Добавлено в избранное", toast_rm: "Убрано из избранного",
   msg_hi: "Здравствуйте! Хочу заказать с сайта AISA Jewels:", msg_q: "Здравствуйте! Пишу с сайта AISA Jewels.", msg_gift: "Пожелание",
-  prev: "Предыдущее фото", next: "Следующее фото", close: "Закрыть",
+  prev: "Предыдущее фото", next: "Следующее фото", close: "Закрыть", view: "Смотреть", share: "Поделиться", copied: "Ссылка скопирована",
   title: "AISA Jewels — украшения и подарки · Алматы"
 }
 };
@@ -251,6 +251,7 @@ function renderGrid() {
   if (q) list = list.filter(p => ((p.nameKz || "") + " " + (p.nameRu || "") + " " + (p.code || "")).toLowerCase().includes(q));
   if (S.sort === "up") list = [...list].sort((a, b) => a.price - b.price);
   if (S.sort === "down") list = [...list].sort((a, b) => b.price - a.price);
+  $("count").textContent = list.length || "";
   if (!list.length) { note.hidden = false; note.textContent = t("empty"); return; }
   const cols = innerWidth <= 760 ? 2 : 3;
   list.forEach((p, i) => {
@@ -272,10 +273,13 @@ function renderGrid() {
 }
 
 /* ---------- dialogs ---------- */
-function openDlg(d) {
+function openDlg(d, hash) {
   d.classList.remove("closing");
   d.style.transform = ""; d.style.transition = "";
-  if (!d.open) d.showModal();
+  if (!d.open) {
+    try { history.pushState({ dlg: d.id }, "", hash || location.pathname + location.search); } catch (e) {}
+    d.showModal();
+  }
   document.documentElement.classList.add("lock");
   const sc = d.querySelector(".sheet__scroll"); if (sc) sc.scrollTop = 0;
 }
@@ -299,6 +303,7 @@ $$("dialog").forEach(d => {
   d.addEventListener("close", () => {
     if (!document.querySelector("dialog[open]")) document.documentElement.classList.remove("lock");
     if (d.id === "pDlg") S.openId = null;
+    if (history.state && history.state.dlg === d.id) { try { history.back(); } catch (e) {} }
   });
   $$("[data-close]", d).forEach(b => b.addEventListener("click", () => closeDlg(d)));
   // swipe down to close (mobile sheet)
@@ -316,6 +321,15 @@ $$("dialog").forEach(d => {
   grab.addEventListener("pointerup", end); grab.addEventListener("pointercancel", end);
 });
 
+const productUrl = p => location.origin + location.pathname + "#p=" + encodeURIComponent(p.id);
+function shareBtn(p) {
+  const b = el("button", { type: "button", class: "share", onclick: async () => {
+    const url = productUrl(p), title = nm(p) + " — AISA Jewels";
+    if (navigator.share) { try { await navigator.share({ title, text: title + ", " + money(p.price), url }); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(url); toast(t("copied")); } catch (e) { prompt(t("share"), url); }
+  } }, svg('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.5M8.3 13.2l7.4 4.5"/>', "0 0 24 24"), el("span", { text: t("share") }));
+  return b;
+}
 function openProduct(id, keep) {
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   S.openId = id;
@@ -342,22 +356,43 @@ function openProduct(id, keep) {
   const info = el("div", { class: "pinfo" },
     (p.badge === "new" || p.badge === "hit") && stock ? el("span", { class: "badge", text: t(p.badge) }) : null,
     el("h2", { id: "pName", text: nm(p) }),
-    el("div", { class: "price" }, money(p.price), p.oldPrice > p.price ? el("s", { text: money(p.oldPrice) }) : null, stock ? null : el("span", { class: "pill", text: t("out") })),
+    el("div", { class: "prow" },
+      el("div", { class: "price" }, money(p.price), p.oldPrice > p.price ? el("s", { text: money(p.oldPrice) }) : null, stock ? null : el("span", { class: "pill", text: t("out") })),
+      shareBtn(p)),
     desc(p) ? el("p", { text: desc(p) }) : null,
     dl.children.length ? dl : null,
     el("div", { class: "pbar" },
       el("a", { class: "btn", href: wa(t("msg_hi") + "\n" + line(p)), target: "_blank", rel: "noopener", text: t("order1"), "aria-disabled": stock ? null : "true" }),
       favB));
   body.append(gw, info);
-  if (!keep) openDlg($("pDlg"));
+  if (!keep) openDlg($("pDlg"), "#p=" + encodeURIComponent(p.id));
 }
 
 /* ---------- favourites ---------- */
 function saveFavs() { try { localStorage.setItem("aisa_favs", JSON.stringify([...S.favs])); } catch (e) {} }
 let toastTimer = 0;
 function toast(msg) {
-  const n = $("toast"); n.textContent = msg; n.classList.add("show");
+  const n = $("toast"), host = document.querySelector("dialog[open]") || document.body;
+  if (n.parentNode !== host) host.append(n);
+  n.textContent = msg; void n.offsetWidth; n.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => n.classList.remove("show"), 1900);
+}
+function burst(from) {
+  if (RM || !from.animate) return;
+  const r = from.getBoundingClientRect();
+  if (!r.width) return;
+  const host = from.closest("dialog") || document.body;
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * 6.283 + Math.random() * 0.6, d = 26 + Math.random() * 22;
+    const s = el("i", { class: "bit" + (i % 2 ? " g" : "") });
+    s.style.left = r.left + r.width / 2 + "px"; s.style.top = r.top + r.height / 2 + "px";
+    host.append(s);
+    s.animate([
+      { transform: "translate(-50%,-50%) scale(.2) rotate(0deg)", opacity: 1 },
+      { transform: "translate(calc(-50% + " + (Math.cos(a) * d).toFixed(1) + "px),calc(-50% + " + (Math.sin(a) * d).toFixed(1) + "px)) scale(1) rotate(90deg)", opacity: 1, offset: 0.6 },
+      { transform: "translate(calc(-50% + " + (Math.cos(a) * d * 1.25).toFixed(1) + "px),calc(-50% + " + (Math.sin(a) * d * 1.25 + 8).toFixed(1) + "px)) scale(0) rotate(140deg)", opacity: 0 }
+    ], { duration: 650 + Math.random() * 250, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = () => s.remove();
+  }
 }
 function toggleFav(id) {
   const on = !S.favs.has(id);
@@ -365,7 +400,7 @@ function toggleFav(id) {
   saveFavs();
   $$('[data-fav="' + id + '"]').forEach(b => {
     b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? t("added") : t("add"));
-    b.classList.remove("pop"); if (on) { void b.offsetWidth; b.classList.add("pop"); }
+    b.classList.remove("pop"); if (on) { void b.offsetWidth; b.classList.add("pop"); burst(b); }
   });
   $$('[data-fav-text="' + id + '"]').forEach(b => { b.textContent = on ? t("added") : t("add"); });
   if (navigator.vibrate && on) { try { navigator.vibrate(12); } catch (e) {} }
@@ -511,6 +546,53 @@ if (!RM && io) {
   hero.addEventListener("pointerleave", () => { tilt.style.transform = ""; });
 }
 
+/* ---------- phone tilt swings the pendants (where no permission prompt is needed) ---------- */
+if (!RM && !FINE && "DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function") {
+  let g0 = null;
+  addEventListener("deviceorientation", e => {
+    if (!heroOn || e.gamma == null) return;
+    if (g0 != null) swing += clamp(e.gamma - g0, -6, 6) * 0.06;
+    g0 = e.gamma;
+  }, { passive: true });
+}
+
+/* ---------- "view" cursor over product tiles (desktop) ---------- */
+if (FINE && !RM) {
+  const cur = el("div", { class: "cur", "aria-hidden": "true" }, el("span", { "data-i": "view", text: t("view") }));
+  document.body.append(cur);
+  document.documentElement.classList.add("cur-on");
+  let tx = 0, ty = 0, x = 0, y = 0, on = false, run = 0;
+  const loop = () => {
+    x += (tx - x) * 0.22; y += (ty - y) * 0.22;
+    cur.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+    run = on || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0;
+  };
+  $("grid").addEventListener("pointermove", e => {
+    const hit = e.target.closest && e.target.closest(".open");
+    tx = e.clientX; ty = e.clientY;
+    if (hit && !on) { x = tx; y = ty; }
+    on = !!hit; cur.classList.toggle("on", on);
+    if (!run) run = requestAnimationFrame(loop);
+  });
+  const off = () => { on = false; cur.classList.remove("on"); };
+  $("grid").addEventListener("pointerleave", off);
+  addEventListener("scroll", off, { passive: true });
+  $("grid").addEventListener("click", off);
+}
+
+/* ---------- browser / phone "back" closes an open sheet ---------- */
+addEventListener("popstate", () => {
+  const want = history.state && history.state.dlg;
+  $$("dialog[open]").forEach(d => { if (d.id !== want) closeDlg(d); });
+});
+function deepLink() {
+  const m = /^#p=([\w-]+)$/.exec(location.hash);
+  if (!m) return;
+  const id = decodeURIComponent(m[1]);
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  if (visible().some(p => p.id === id)) openProduct(id);
+}
+
 /* ---------- magnetic buttons (desktop) ---------- */
 if (FINE && !RM) $$(".magnet").forEach(b => {
   b.addEventListener("pointermove", e => {
@@ -548,7 +630,10 @@ const t0 = performance.now();
 let readied = false;
 function ready() {
   if (readied) return; readied = true;
-  setTimeout(() => { document.body.classList.add("ready"); onScroll(); }, RM ? 0 : Math.max(0, 1500 - (performance.now() - t0)));
+  const seen = document.documentElement.classList.contains("seen");
+  try { sessionStorage.setItem("aisa_seen", "1"); } catch (e) {}
+  const fast = RM || seen;
+  setTimeout(() => { document.body.classList.add("ready"); onScroll(); setTimeout(deepLink, fast ? 0 : 800); }, fast ? 0 : Math.max(0, 1500 - (performance.now() - t0)));
 }
 const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
 fontsReady.then(ready, ready);
