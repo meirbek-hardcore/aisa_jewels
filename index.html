@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AISA Jewels — әшекейлер мен сыйлықтар · Алматы</title>
+<meta name="description" content="AISA Jewels — күнделікті киюге де, ерекше сәтке де лайық нәзік жиынтықтар. Алматы бойынша жеткізу, тапсырыс WhatsApp арқылы.">
+<meta name="theme-color" content="#FBF7F5">
+<meta property="og:title" content="AISA Jewels">
+<meta property="og:description" content="Әр күнге сәл жарқыл. Әшекейлер мен сыйлықтар · Алматы">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324141C'/%3E%3Cpath d='M32 47C17 37 14 29 14 23c0-6 4-9 9-9 4 0 7 2 9 6 2-4 5-6 9-6 5 0 9 3 9 9 0 6-3 14-18 24Z' fill='none' stroke='%23E7B7C4' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__mark"><span>A</span><span>I</span><span>S</span><span>A</span></div>
+  <div class="loader__line"></div>
+  <small>jewels</small>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" id="brand" aria-label="AISA Jewels">AISA <small>jewels</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#catalog" data-i="nav_cat"></a>
+      <a href="#how" data-i="nav_how"></a>
+      <a href="#delivery" data-i="nav_del"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Тіл / Язык">
+      <button type="button" data-lang="kz" id="langKz">ҚАЗ</button>
+      <button type="button" data-lang="ru" id="langRu">РУС</button>
+    </div>
+    <button type="button" class="favbtn" data-fav-open aria-label="Таңдаулылар">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 20.5C5 15.6 3 12 3 8.9 3 6.2 5 4.5 7.3 4.5c1.9 0 3.6 1.1 4.7 3 1.1-1.9 2.8-3 4.7-3C19 4.5 21 6.2 21 8.9c0 3.1-2 6.7-9 11.6Z"/></svg>
+      <b data-fav-count hidden>0</b>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__glow" aria-hidden="true"><i></i><i></i></div>
+    <canvas class="hero__sparks" id="sparks" aria-hidden="true"></canvas>
+    <div class="hero__art" id="heroArt" aria-hidden="true">
+      <div class="hero__tilt" id="heroTilt">
+        <svg viewBox="0 0 520 430">
+          <defs>
+            <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F1CBD6"/><stop offset="1" stop-color="#C98A9B"/>
+            </linearGradient>
+            <linearGradient id="hrt" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E9A9BA"/><stop offset="1" stop-color="#A4526A"/>
+            </linearGradient>
+          </defs>
+          <path class="draw" pathLength="1" d="M10 40 C110 400 410 400 510 40"/>
+          <path class="beads" d="M10 40 C110 400 410 400 510 40"/>
+          <path class="draw d2" pathLength="1" d="M80 20 C160 250 360 250 440 20"/>
+          <path class="beads b2" d="M80 20 C160 250 360 250 440 20"/>
+          <g id="pendA" class="pend">
+            <path class="thin" d="M260 192.5 V206"/>
+            <path class="heartfill" d="M260 258C226 232 230 204 247 204c8 0 13 8 13 13 0-5 5-13 13-13 17 0 21 28-13 54Z"/>
+          </g>
+          <g id="pendB" class="pend p2">
+            <path class="thin" d="M260 310 V326"/>
+            <circle class="thin" cx="260" cy="329" r="3"/>
+            <path class="gemfill" d="M260 332 l28 24 -28 48 -28 -48Z"/>
+            <path class="thin" d="M232 356h56 M246 356l14 48 14-48 M246 356l14-24 14 24"/>
+            <path class="glint" d="M292 338c0 7 2 9 9 9-7 0-9 2-9 9 0-7-2-9-9-9 7 0 9-2 9-9Z"/>
+          </g>
+          <path class="glint g2" d="M118 150c0 6 2 8 8 8-6 0-8 2-8 8 0-6-2-8-8-8 6 0 8-2 8-8Z"/>
+          <path class="glint g3" d="M410 210c0 8 3 11 11 11-8 0-11 3-11 11 0-8-3-11-11-11 8 0 11-3 11-11Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="wrap hero__inner">
+      <p class="eyebrow rise" style="--i:0" data-i="eyebrow"></p>
+      <h1 id="h1"></h1>
+      <p class="lead rise" style="--i:6" data-i="lead"></p>
+      <div class="cta rise" style="--i:8">
+        <a class="btn magnet" href="#catalog"><span data-i="cta_cat"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost magnet" data-wa target="_blank" rel="noopener"><span data-i="cta_wa"></span></a>
+      </div>
+    </div>
+    <a class="scrollcue" href="#catalog" aria-hidden="true" tabindex="-1"><span data-i="scroll"></span><i></i></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+  <!-- CATALOG -->
+  <section class="sec" id="catalog">
+    <div class="wrap">
+      <div class="sechead" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="num">01</span><span data-i="cat_eyebrow"></span></p>
+          <h2 data-i="cat_title"></h2>
+        </div>
+        <div class="tools">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+          </label>
+          <select class="field" id="sort">
+            <option value="def" data-i="sort_def"></option>
+            <option value="up" data-i="sort_up"></option>
+            <option value="down" data-i="sort_down"></option>
+          </select>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+      <div class="note" id="gridNote" hidden></div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">02</span><span data-i="story_eyebrow"></span></p>
+      <p class="story__text" id="storyText"></p>
+      <div class="facts">
+        <div data-reveal style="--d:0ms"><b data-i="f1_b"></b><span data-i="f1"></span></div>
+        <div data-reveal style="--d:90ms"><b>WhatsApp</b><span data-i="f2"></span></div>
+        <div data-reveal style="--d:180ms" id="fact3"><b id="fact3b"></b><span id="fact3s"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sechead" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="num">03</span><span data-i="how_eyebrow"></span></p>
+          <h2 data-i="how_h"></h2>
+        </div>
+      </div>
+      <ol class="steps" id="steps">
+        <li><span class="steps__n">01</span><p data-i="how1"></p></li>
+        <li><span class="steps__n">02</span><p data-i="how2"></p></li>
+        <li><span class="steps__n">03</span><p data-i="how3"></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="sec sec--tint" id="delivery">
+    <div class="wrap">
+      <div class="sechead" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="num">04</span><span data-i="del_eyebrow"></span></p>
+          <h2 data-i="del_title"></h2>
+        </div>
+      </div>
+      <div class="duo">
+        <article class="info" data-reveal style="--d:0ms">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h22v18H6zM28 20h8l6 6v6H28z"/><circle cx="14" cy="34" r="3.5"/><circle cx="35" cy="34" r="3.5"/></svg>
+          <h3 data-i="del_h"></h3><p id="delText"></p>
+        </article>
+        <article class="info" data-reveal style="--d:110ms">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="M6 19h36M12 29h9"/></svg>
+          <h3 data-i="pay_h"></h3><p id="payText"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINALE -->
+  <section class="finale" id="finale">
+    <div class="finale__giant" id="giant" aria-hidden="true">AISA JEWELS · AISA JEWELS · AISA JEWELS</div>
+    <div class="wrap">
+      <h2 data-reveal data-i="fin_h"></h2>
+      <p data-reveal style="--d:90ms" data-i="fin_p"></p>
+      <div class="cta" data-reveal style="--d:180ms">
+        <a class="btn light big magnet" data-wa target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8.5 8.5 0 1 1 8.3 19L4 20Z"/></svg>
+          <span data-i="cta_wa"></span>
+        </a>
+        <a class="btn outline-light big" id="igBtn" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>AISA Jewels · Алматы</span>
+    <span>WhatsApp: <a id="footWa" data-wa target="_blank" rel="noopener"></a></span>
+    <span>Instagram: <a id="footIg" target="_blank" rel="noopener"></a></span>
+  </div>
+</footer>
+
+<!-- mobile dock -->
+<nav class="dock" aria-label="Quick">
+  <a href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span data-i="nav_cat"></span></a>
+  <button type="button" data-fav-open><span class="dock__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.6 3 12 3 8.9 3 6.2 5 4.5 7.3 4.5c1.9 0 3.6 1.1 4.7 3 1.1-1.9 2.8-3 4.7-3C19 4.5 21 6.2 21 8.9c0 3.1-2 6.7-9 11.6Z"/></svg><b data-fav-count hidden>0</b></span><span data-i="dock_fav"></span></button>
+  <a class="dock__wa" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8.5 8.5 0 1 1 8.3 19L4 20Z"/></svg><span data-i="dock_wa"></span></a>
+</nav>
+
+<!-- product -->
+<dialog class="sheet" id="pDlg" aria-labelledby="pName">
+  <div class="grab" data-grab><i></i></div>
+  <button type="button" class="x" data-close aria-label="Жабу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="sheet__scroll"><div class="pd" id="pBody"></div></div>
+</dialog>
+
+<!-- favourites -->
+<dialog class="sheet drawer" id="fDlg" aria-labelledby="fTitle">
+  <div class="grab" data-grab><i></i></div>
+  <button type="button" class="x" data-close aria-label="Жабу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="sheet__scroll">
+    <div class="fav">
+      <h2 id="fTitle" data-i="fav_title"></h2>
+      <div id="fList"></div>
+      <div id="fFoot">
+        <div class="tot"><span data-i="total"></span><span id="fTotal" class="price"></span></div>
+        <label class="gift"><span data-i="gift"></span><textarea id="giftNote" maxlength="300" rows="2"></textarea></label>
+        <a class="btn wide" id="fOrder" target="_blank" rel="noopener" data-i="order_all"></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
