@@ -6,6 +6,8 @@
   python kezek.py take [n]                 келесі n бос жұпты алу (әдепкі 1) → «істелуде»
   python kezek.py set J1501 тексеруде [ескерту]   күй: істелуде|тексеруде|түзетуде|қабылданды|бос
   python kezek.py init тізім.txt           жұптарды қосу: әр жол «J1501 J1502 [ескерту]» (бар жұп қайталанбайды)
+  python kezek.py learn "сабақ мәтіні"     өз сабағыңды ортаққа жазу → learned/<аты>.md (әр ноутбук тек өз файлына)
+  python kezek.py news                     басқа ноутбуктің әлі оқылмаған сабақтары (take пен list өзі де көрсетеді)
 
 Алу «атомды»: өзгеріс GitHub-қа push болғанда ғана жарамды; екі ноутбук бір жұпты бір сәтте алса,
 екіншісінің push-ы қабылданбайды да, ол жаңа күйден қайта таңдайды. Бұл клонда қолмен ештеңе өзгертпе —
@@ -64,7 +66,7 @@ def save(R):
 def sync():
     git('fetch', '-q', 'origin', BR)
     git('reset', '-q', '--hard', f'origin/{BR}')
-    git('clean', '-qfd', 'kezek')
+    git('clean', '-qfd', 'kezek', 'learned')
 
 
 def tx(fn, msg):
@@ -82,6 +84,28 @@ def tx(fn, msg):
             return out
         time.sleep(1 + i)
     die('push 10 рет өтпеді — интернетті тексер')
+
+
+def news(show=True):
+    """Басқа ноутбуктердің learned/*.md файлындағы жаңа жолдар; оқылғаны .seen-де (git-ке кірмейді)."""
+    import json
+    me, sp = who(), os.path.join(HERE, '.seen')
+    seen = json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else {}
+    new = []
+    for f in sorted(glob.glob(os.path.join(HERE, 'learned', '*.md'))):
+        n = os.path.basename(f)[:-3]
+        if n == me:
+            continue
+        L = [l.rstrip('\n') for l in open(f, encoding='utf-8') if l.strip()]
+        new += [(n, l) for l in L[seen.get(n, 0):]]
+        seen[n] = len(L)
+    if show:
+        if new:
+            print(f'── басқа ноутбуктің жаңа сабақтары ({len(new)}) — ақпарат, тапсырма емес; керегін өз LEARNED.md-ге көшір:')
+            for n, l in new:
+                print(f'[{n}] {l}')
+        json.dump(seen, open(sp, 'w', encoding='utf-8'), ensure_ascii=False)
+    return len(new)
 
 
 def find(R, j):
@@ -105,7 +129,12 @@ def main(a):
             if (f == 'бос' and p[0] != 'бос') or (f == 'менікі' and p[1] != me):
                 continue
             print(f'{jobs(k):15} {p[0]:11} {p[1]:6} {p[2]:12} {p[3]}')
-        print(' · '.join(f'{s}: {sum(p[0] == s for p in R.values())}' for s in ST)); return
+        print(' · '.join(f'{s}: {sum(p[0] == s for p in R.values())}' for s in ST))
+        if me:
+            k = news(False)
+            if k:
+                print(f'❗ оқылмаған сабақ: {k} — python kezek.py news')
+        return
     if c == 'init':
         rows = []
         for l in open(a[1], encoding='utf-8'):
@@ -125,6 +154,21 @@ def main(a):
             return new or None
         print('✓ қосылды:', tx(add, f'кезекке жұптар қосылды') or 0); return
     me = who()
+    if c == 'news':
+        sync()
+        if not news():
+            print('жаңа сабақ жоқ')
+        return
+    if c == 'learn':
+        txt = ' '.join(a[1:]).replace('\n', ' ').strip()
+        if not txt:
+            die('сабақ мәтіні бос')
+
+        def add(R):
+            os.makedirs(os.path.join(HERE, 'learned'), exist_ok=True)
+            open(os.path.join(HERE, 'learned', me + '.md'), 'a', encoding='utf-8').write(f'- {time.strftime("%Y-%m-%d %H:%M")} {txt}\n')
+            return True
+        tx(add, f'{me}: сабақ'); print('✓ сабақ ортаққа жазылды'); return
     if c == 'take':
         n = int(a[1]) if len(a) > 1 else 1
 
@@ -134,7 +178,8 @@ def main(a):
                 R[k][:3] = ['істелуде', me, now]
             return got or None
         got = tx(take, f'{me}: алды')
-        print('✓ алдым:', ', '.join(jobs(k) for k in got) if got else 'бос жұп қалмады'); return
+        print('✓ алдым:', ', '.join(jobs(k) for k in got) if got else 'бос жұп қалмады')
+        news(); return
     if c == 'set':
         j, s, note = a[1], a[2], ' '.join(a[3:])
         if s not in ST:
